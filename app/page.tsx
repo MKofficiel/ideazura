@@ -1,103 +1,222 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
-export default function Home() {
+const FORM_ACTION = "#"; // 👉 Replace with your Tally/Formspree URL
+
+export default function UseIdeaLanding() {
+  const [lang, setLang] = useState<"fr" | "en">("en");
+
+  const t = (key: string) => {
+    const dict: Record<string, Record<string, string>> = {
+      fr: {
+        brand: "Ideazura",
+        tagline: "Ne perdez plus vos idées.",
+        sub: "Un assistant IA qui transforme vos idées brutes en plans d’action clairs, prêts à publier.",
+        cta: "Prévenez‑moi quand c’est prêt",
+        firstName: "Prénom",
+        email: "Adresse e‑mail",
+        ps: "PS : Un guide Next.js + IA vous sera offert quand vous rejoignez la liste d’attente ✨",
+        blockTitle: "Comment ça marche ?",
+        p1t: "Capture instantanée",
+        p1d: "Notez vos idées en 2 s (texte, audio, photo).",
+        p2t: "Plan d’action IA",
+        p2d: "Résumé + étapes prêtes pour TikTok, YouTube, LinkedIn…",
+        p3t: "Rappels intelligents",
+        p3d: "Ne laissez plus mourir une idée ; publiez régulièrement.",
+        problemKicker: "Le problème",
+        problemLine:
+          "Les créateurs perdent chaque jour leurs meilleures idées – éparpillées dans Notes, WhatsApp, Docs…",
+        trust: "Pensé pour créateurs, freelances et social media managers.",
+        notify: "Notifier",
+        langLabel: "FR",
+      },
+      en: {
+        brand: "Ideazura",
+        tagline: "Never lose your ideas again.",
+        sub: "An AI assistant that turns raw ideas into clear, publish‑ready action plans.",
+        cta: "Notify me when it’s ready",
+        firstName: "First name",
+        email: "Email address",
+        ps: "PS: Get a free Next.js + AI starter as soon as you join the waitlist ✨",
+        blockTitle: "How it works",
+        p1t: "Instant capture",
+        p1d: "Save ideas in 2s (text, audio, photo).",
+        p2t: "AI action plan",
+        p2d: "Summary + steps tailored for TikTok, YouTube, LinkedIn…",
+        p3t: "Smart reminders",
+        p3d: "Never let an idea die; publish consistently.",
+        problemKicker: "The problem",
+        problemLine:
+          "Creators lose their best ideas daily — scattered across Notes, WhatsApp, and Docs…",
+        trust: "Built for creators, freelancers, and social media managers.",
+        notify: "Notify",
+        langLabel: "EN",
+      },
+    };
+    return dict[lang][key] || key;
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className='min-h-screen bg-[#0B1020] text-white'>
+      {/* Background glow */}
+      <div className='pointer-events-none absolute inset-0 overflow-hidden'>
+        <div className='absolute -top-32 -left-32 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl' />
+        <div className='absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-3xl' />
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <header className='relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 py-6'>
+        <div className='flex items-center gap-3'>
+          <div className='grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-teal-400 text-[#0B1020] font-black'>
+            IZ
+          </div>
+          <span className='text-lg font-semibold tracking-wide'>
+            {t("brand")}
+          </span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <div className='flex items-center gap-2'>
+          <button
+            aria-label='Switch language'
+            onClick={() => setLang((p) => (p === "fr" ? "en" : "fr"))}
+            className='rounded-full border cursor-pointer border-white/10 bg-white/5 px-3 py-1 text-sm hover:bg-white/10 transition'
+          >
+            {lang === "fr" ? "EN" : "FR"}
+          </button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className='relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 pb-20 pt-6 md:grid-cols-2 md:py-16'>
+        <div className='space-y-6'>
+          <div className='inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80'>
+            <span className='h-2 w-2 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400' />
+            {t("problemKicker")}
+          </div>
+          <h1 className='text-4xl font-black leading-tight md:text-5xl'>
+            {t("tagline")}{" "}
+            <span className='bg-gradient-to-r from-cyan-300 to-teal-300 bg-clip-text text-transparent'>
+              {t("brand")}
+            </span>
+          </h1>
+          <p className='max-w-xl text-white/70'>{t("sub")}</p>
+          <p className='max-w-xl text-white/60'>{t("problemLine")}</p>
+
+          <div className='mt-6 flex items-center gap-4 text-sm text-white/60'>
+            <div className='flex items-center gap-2'>
+              <div className="h-6 w-6 rounded-full bg-[url('https://i.pravatar.cc/40?img=15')] bg-cover" />
+              <div className="h-6 w-6 -ml-2 rounded-full bg-[url('https://i.pravatar.cc/40?img=32')] bg-cover ring-2 ring-[#0B1020]" />
+              <div className="h-6 w-6 -ml-2 rounded-full bg-[url('https://i.pravatar.cc/40?img=68')] bg-cover ring-2 ring-[#0B1020]" />
+            </div>
+            <span className=''>{t("trust")}</span>
+          </div>
+        </div>
+
+        {/* Signup Card */}
+        <div className='relative'>
+          <div className='absolute inset-0 -m-4 rounded-3xl bg-gradient-to-br from-cyan-400/20 to-teal-400/20 blur-xl' />
+          <div className='relative rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur'>
+            <h2 className='mb-4 text-xl font-semibold'>
+              {lang === "fr"
+                ? "Inscrivez‑vous pour rester informé"
+                : "Sign up to stay up to date"}
+            </h2>
+            <form
+              id='waitlist'
+              action={FORM_ACTION}
+              method='POST'
+              className='space-y-4'
+              onSubmit={(e) => {
+                if (FORM_ACTION === "#") {
+                  e.preventDefault();
+                  alert(
+                    lang === "fr"
+                      ? "Ajoutez votre URL de formulaire (Tally/Formspree) dans FORM_ACTION."
+                      : "Please set your form endpoint (Tally/Formspree) in FORM_ACTION."
+                  );
+                }
+              }}
+            >
+              <div>
+                <label
+                  htmlFor='name'
+                  className='mb-1 block text-sm text-white/70'
+                >
+                  {t("firstName")}
+                </label>
+                <input
+                  id='name'
+                  name='name'
+                  type='text'
+                  required
+                  className='w-full rounded-xl border border-white/10 bg-[#0C152A] px-4 py-3 text-white placeholder-white/40 outline-none ring-0 focus:border-cyan-400/60'
+                  placeholder={lang === "fr" ? "John" : "John"}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor='email'
+                  className='mb-1 block text-sm text-white/70'
+                >
+                  {t("email")}
+                </label>
+                <input
+                  id='email'
+                  name='email'
+                  type='email'
+                  required
+                  className='w-full rounded-xl border border-white/10 bg-[#0C152A] px-4 py-3 text-white placeholder-white/40 outline-none focus:border-cyan-400/60'
+                  placeholder='john@alte.com'
+                />
+              </div>
+              <button
+                type='submit'
+                className='w-full cursor-pointer rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 px-4 py-3 font-semibold text-[#081120] shadow-lg shadow-cyan-500/10 hover:opacity-90 transition'
+              >
+                {t("cta")}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Three points */}
+      <section className='relative z-10 mx-auto max-w-7xl px-6 pb-24'>
+        <h3 className='mb-6 text-2xl font-semibold'>{t("blockTitle")}</h3>
+        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+          {[
+            {
+              t: t("p1t"),
+              d: t("p1d"),
+            },
+            {
+              t: t("p2t"),
+              d: t("p2d"),
+            },
+            {
+              t: t("p3t"),
+              d: t("p3d"),
+            },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className='group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6'
+            >
+              <div className='absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-cyan-400/10 to-teal-400/10 blur-2xl transition group-hover:scale-110' />
+              <h4 className='mb-2 text-lg font-semibold text-white'>
+                {item.t}
+              </h4>
+              <p className='text-white/70'>{item.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className='relative z-10 border-t border-white/10/20 px-6 py-10 text-center text-sm text-white/50'>
+        © {new Date().getFullYear()} {t("brand")} •{" "}
+        {lang === "fr"
+          ? "Fait avec ❤️ pour les créateurs"
+          : "Built with ❤️ for creators"}
       </footer>
-    </div>
+    </main>
   );
 }
