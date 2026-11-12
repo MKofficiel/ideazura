@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
+import WaitlistForm from "./components/WaitListForm";
+import WaitListForm from "./components/WaitListForm";
 
-const FORM_ACTION = "#"; // 👉 Replace with your Tally/Formspree URL
+const FORM_ACTION = "https://app.router.so/api/endpoints/rav7q1ze";
 
 export default function UseIdeaLanding() {
   const [lang, setLang] = useState<"fr" | "en">("en");
@@ -57,7 +59,7 @@ export default function UseIdeaLanding() {
   };
 
   return (
-    <main className='min-h-screen bg-[#0B1020] text-white'>
+    <main>
       {/* Background glow */}
       <div className='pointer-events-none absolute inset-0 overflow-hidden'>
         <div className='absolute -top-32 -left-32 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl' />
@@ -106,7 +108,7 @@ export default function UseIdeaLanding() {
               <div className="h-6 w-6 -ml-2 rounded-full bg-[url('https://i.pravatar.cc/40?img=32')] bg-cover ring-2 ring-[#0B1020]" />
               <div className="h-6 w-6 -ml-2 rounded-full bg-[url('https://i.pravatar.cc/40?img=68')] bg-cover ring-2 ring-[#0B1020]" />
             </div>
-            <span className=''>{t("trust")}</span>
+            <span>{t("trust")}</span>
           </div>
         </div>
 
@@ -119,61 +121,12 @@ export default function UseIdeaLanding() {
                 ? "Inscrivez‑vous pour rester informé"
                 : "Sign up to stay up to date"}
             </h2>
-            <form
-              id='waitlist'
-              action={FORM_ACTION}
-              method='POST'
-              className='space-y-4'
-              onSubmit={(e) => {
-                if (FORM_ACTION === "#") {
-                  e.preventDefault();
-                  alert(
-                    lang === "fr"
-                      ? "Ajoutez votre URL de formulaire (Tally/Formspree) dans FORM_ACTION."
-                      : "Please set your form endpoint (Tally/Formspree) in FORM_ACTION."
-                  );
-                }
-              }}
-            >
-              <div>
-                <label
-                  htmlFor='name'
-                  className='mb-1 block text-sm text-white/70'
-                >
-                  {t("firstName")}
-                </label>
-                <input
-                  id='name'
-                  name='name'
-                  type='text'
-                  required
-                  className='w-full rounded-xl border border-white/10 bg-[#0C152A] px-4 py-3 text-white placeholder-white/40 outline-none ring-0 focus:border-cyan-400/60'
-                  placeholder={lang === "fr" ? "John" : "John"}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor='email'
-                  className='mb-1 block text-sm text-white/70'
-                >
-                  {t("email")}
-                </label>
-                <input
-                  id='email'
-                  name='email'
-                  type='email'
-                  required
-                  className='w-full rounded-xl border border-white/10 bg-[#0C152A] px-4 py-3 text-white placeholder-white/40 outline-none focus:border-cyan-400/60'
-                  placeholder='john@alte.com'
-                />
-              </div>
-              <button
-                type='submit'
-                className='w-full cursor-pointer rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 px-4 py-3 font-semibold text-[#081120] shadow-lg shadow-cyan-500/10 hover:opacity-90 transition'
-              >
-                {t("cta")}
-              </button>
-            </form>
+            <WaitListForm lang={lang} t={t} />
+            <p className='mt-3 text-center text-xs text-white/60'>
+              {lang === "fr"
+                ? "PS : Un guide Next.js + IA vous sera offert quand vous rejoignez la liste d’attente ✨"
+                : "PS: Get a free Next.js + AI starter as soon as you join the waitlist ✨"}
+            </p>
           </div>
         </div>
       </section>
@@ -183,18 +136,9 @@ export default function UseIdeaLanding() {
         <h3 className='mb-6 text-2xl font-semibold'>{t("blockTitle")}</h3>
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
           {[
-            {
-              t: t("p1t"),
-              d: t("p1d"),
-            },
-            {
-              t: t("p2t"),
-              d: t("p2d"),
-            },
-            {
-              t: t("p3t"),
-              d: t("p3d"),
-            },
+            { t: t("p1t"), d: t("p1d") },
+            { t: t("p2t"), d: t("p2d") },
+            { t: t("p3t"), d: t("p3d") },
           ].map((item, i) => (
             <div
               key={i}
@@ -210,9 +154,8 @@ export default function UseIdeaLanding() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className='relative z-10 border-t border-white/10/20 px-6 py-10 text-center text-sm text-white/50'>
-        © {new Date().getFullYear()} {t("brand")} •{" "}
+        © {new Date().getFullYear()} Ideazura •{" "}
         {lang === "fr"
           ? "Fait avec ❤️ pour les créateurs"
           : "Built with ❤️ for creators"}
